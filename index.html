@@ -1,0 +1,139 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#27272a"><meta name="description" content="Lời giải dễ hiểu cho CASE, LUCKYNUM và HOSTING trong đề tuyển sinh 10 chuyên Tin TP.HCM 2025. Có đáp án mẫu, phân tích và code C++17 cơ bản."><title>Đề chuyên Tin TP.HCM 2025 — Lời giải</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/fonts.css"><link rel="stylesheet" href="assets/katex.css"><link rel="stylesheet" href="assets/style.css"><link rel="stylesheet" href="assets/exam.css"><script defer src="assets/prism.js"></script><script defer src="assets/prism-clike.js"></script><script defer src="assets/prism-c.js"></script><script defer src="assets/prism-cpp.js"></script><script defer src="assets/katex.js"></script><script defer src="assets/auto-render.js"></script><script defer src="assets/app.js"></script></head><body>
+<a class="skip-link" href="#noi-dung">Đến nội dung</a><header class="topbar"><button class="icon-button menu-toggle" aria-label="Mở mục lục" aria-controls="sidebar" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 5h16M4 12h16M4 19h10"/></svg></button><a class="brand" href="#dau-trang"><span class="brand-icon">{ }</span><span>Sổ tay C++</span></a><span class="breadcrumb">/</span><span class="document-title">Đề chuyên Tin TP.HCM 2025</span><span class="preview-label">Bản xem thử</span></header>
+<div class="sidebar-backdrop" hidden></div><aside id="sidebar" class="sidebar" aria-label="Mục lục" inert><div class="sidebar-heading">Mục lục<button class="icon-button close-sidebar" aria-label="Đóng mục lục">×</button></div><nav><a href="#dau-trang">Đề chuyên Tin TP.HCM 2025</a><a href="#tong-quan">Tổng quan</a><a href="#cach-doc">Cách dùng code</a><ul><li><a href="#bai-1">Bài 1. CASE</a></li><li><a href="#bai-2">Bài 2. LUCKYNUM</a></li><li><a href="#bai-3">Bài 3. HOSTING</a></li></ul><a href="#kiem-tra">Kiểm tra lời giải</a></nav></aside>
+<main id="noi-dung" class="markdown-body"><div id="dau-trang"></div><h1>Đề chuyên Tin TP.HCM 2025</h1><div class="document-meta">Tuyển sinh lớp 10 · 3 bài · C++17 · Nguồn ClueOJ</div><p class="lead">Đọc đề, hiểu ý tưởng rồi theo dõi từng bước cài đặt. Mỗi bài có ví dụ, đáp án, lời giải và code C++ dùng các thao tác cơ bản.</p><h6 class="content-label">Nội dung</h6><nav class="inline-toc" aria-label="Nội dung tài liệu"><ul><li><a href="#tong-quan">Tổng quan</a></li><li><a href="#cach-doc">Cách dùng code</a></li><li><a href="#bai-1">Bài 1. CASE</a></li><li><a href="#bai-2">Bài 2. LUCKYNUM</a></li><li><a href="#bai-3">Bài 3. HOSTING</a></li><li><a href="#kiem-tra">Kiểm tra lời giải</a></li></ul></nav><hr>
+<section id="tong-quan"><h1>Tổng quan</h1><p>Tài liệu dựa trên <a href="https://oj.clue.edu.vn/contest/hcm_ts10_25" target="_blank" rel="noopener noreferrer">đề tuyển sinh lớp 10 chuyên Tin TP.HCM 2025 trên ClueOJ</a>. Ba lời giải được viết lại theo hướng dễ học, với chương trình hoàn chỉnh để bạn có thể tự chạy ví dụ.</p><div class="table-scroll"><table><thead><tr><th>Bài</th><th>Cách giải</th><th>Thời gian</th><th>Đáp án mẫu</th></tr></thead><tbody><tr><td><a href="#bai-1">CASE</a></td><td>Tổng tam giác, tìm kiếm nhị phân</td><td>O(log(2·10⁹))</td><td><code>5 3</code></td></tr><tr><td><a href="#bai-2">LUCKYNUM</a></td><td>Chia nhóm theo chữ số cuối</td><td>O(1)</td><td><code>3</code></td></tr><tr><td><a href="#bai-3">HOSTING</a></td><td>Mảng hiệu, tổng tiền tố</td><td>O(n+D)</td><td><code>9 16 31 16</code><br><code>14 9 0 7</code></td></tr></tbody></table></div></section>
+<section id="cach-doc"><h2>Cách dùng code</h2><ul><li>Code dùng biến, mảng, vòng lặp, điều kiện và hàm tự viết. Cả ba bài đều có thể giải bằng các thao tác này.</li><li>Theo ClueOJ, dữ liệu được đọc bằng <code>cin</code> và kết quả được in bằng <code>cout</code>. Các chương trình dùng C++17.</li><li>Chép Input mẫu vào đầu vào của chương trình, rồi so kết quả với Output mẫu.</li><li>Nút “Sao chép” lấy toàn bộ code. “Tải .cpp” tải chương trình của bài tương ứng.</li></ul><div class="note"><strong>Hai điều cần đọc đúng</strong><p>LUCKYNUM đếm cặp có thứ tự và cho phép hai số bằng nhau. HOSTING ghi nhận cả mức 0 trong khoảng theo dõi, nhưng dừng ở ngày còn khách cuối cùng.</p></div></section>
+<section id="bai-tap"><div class="section-title"><h1>Bài tập và lời giải</h1><button id="toggle-solutions" type="button">Mở tất cả lời giải</button></div><section class="problem" id="bai-1" aria-labelledby="tieu-de-1"><h2 id="tieu-de-1">Bài 1. CASE</h2><div class="problem-meta">Tìm hàng và cột · <a href="https://oj.clue.edu.vn/problem/hcm_ts10_25_a" target="_blank" rel="noopener noreferrer">Đề gốc trên ClueOJ</a></div><h4>Tóm tắt đề</h4><p>Các số nguyên dương được điền lần lượt vào một bảng tam giác. Hàng 1 có 1 số, hàng 2 có 2 số, hàng 3 có 3 số, cứ tiếp tục như vậy. Cho x, tìm hàng và cột chứa x. Hàng và cột được đánh số từ 1.</p><ul><li>\(1\le x\le10^{18}\).</li><li>Input gồm một số x. Output gồm hàng và cột.</li></ul><h4>Input mẫu </h4><pre class="sample"><code>13</code></pre><h4>Output mẫu  — đáp án</h4><pre class="sample"><code>5 3</code></pre><h4>Hint</h4><p>Thử tính số cuối của mỗi hàng. Các số cuối tăng dần, nên có thể tìm kiếm nhị phân hàng chứa x.</p><details class="solution solution-method"><summary><strong>Cách làm</strong></summary><div class="solution-body">
+<ol><li>Số cuối hàng h là \(S(h)=h(h+1)/2\).</li>
+<li>Tìm kiếm nhị phân hàng nhỏ nhất có S(h) ≥ x, với khoảng tìm từ 1 đến 2·10⁹.</li>
+<li>Cột của x là \(x-(h-1)h/2\).</li></ol>
+<p>Với x=13, hàng 5 kết thúc ở 15, hàng 4 kết thúc ở 10. Vậy cột là 13−10=3.</p>
+<p><strong>Độ phức tạp</strong> O(log(2·10⁹)), bộ nhớ O(1). Dùng <code>long long</code> cho phép nhân.</p>
+</div></details><details class="solution solution-code"><summary><strong>Code C++</strong></summary><div class="solution-body"><div class="code-block"><div class="code-toolbar"><span>C++17</span><div class="code-actions"><a download href="solutions/CASE.cpp">Tải .cpp</a><button class="copy-code" aria-label="Sao chép code CASE">Sao chép</button></div></div><div class="code-content"><div class="line-numbers" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span><span>28</span></div><pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    long long x;
+    cin &gt;&gt; x;
+
+    long long l = 1;
+    long long r = 2000000000LL;
+    while (l &lt; r) {
+        long long mid = l + (r - l) / 2;
+        long long cuoiHang = mid * (mid + 1) / 2;
+        if (cuoiHang &gt;= x) {
+            r = mid;
+        } else {
+            l = mid + 1;
+        }
+    }
+
+    long long hang = l;
+    long long cuoiHangTruoc = (hang - 1) * hang / 2;
+    long long cot = x - cuoiHangTruoc;
+    cout &lt;&lt; hang &lt;&lt; &#x27; &#x27; &lt;&lt; cot &lt;&lt; &#x27;\n&#x27;;
+    return 0;
+}</code></pre></div></div></div></details></section><section class="problem" id="bai-2" aria-labelledby="tieu-de-2"><h2 id="tieu-de-2">Bài 2. LUCKYNUM</h2><div class="problem-meta">Đếm cặp số may mắn · <a href="https://oj.clue.edu.vn/problem/hcm_ts10_25_b" target="_blank" rel="noopener noreferrer">Đề gốc trên ClueOJ</a></div><h4>Tóm tắt đề</h4><p>Cho L, R và chữ số P. Đếm các cặp có thứ tự (i,j) sao cho cả i và j nằm trong [L,R], đồng thời chữ số cuối của i·j bằng P.</p><ul><li>\(1\le L\le R\le10^9\), \(0\le P\le9\).</li><li>Hai số có thể bằng nhau. (i,j) và (j,i) là hai cặp khi i≠j.</li><li>Input là L R P. Output là số cặp hợp lệ.</li></ul><h4>Input mẫu </h4><pre class="sample"><code>1 4 4</code></pre><h4>Output mẫu  — đáp án</h4><pre class="sample"><code>3</code></pre><h4>Hint</h4><p>Chữ số cuối của tích chỉ phụ thuộc chữ số cuối của hai thừa số. Gom các số thành 10 nhóm.</p><details class="solution solution-method"><summary><strong>Cách làm</strong></summary><div class="solution-body">
+<ol><li>Gọi dem[d] là số lượng số trong [L,R] có chữ số cuối d.</li>
+<li>Đếm từ 1 tới T bằng T/10 khối đầy đủ. Cộng thêm 1 nếu 1 ≤ d ≤ T%10. Lấy kết quả tại R trừ kết quả tại L−1 để được dem[d].</li>
+<li>Duyệt a,b từ 0 tới 9. Nếu (a·b)%10=P thì cộng dem[a]·dem[b] vào đáp án.</li></ol>
+<p>Ví dụ T=23: hai khối 1…10 và 11…20 có đủ mỗi chữ số cuối một lần; phần dư 21…23 chỉ thêm các chữ số 1, 2, 3. Với hai nhóm a,b, mỗi số nhóm a ghép được với mọi số nhóm b nên số cặp là dem[a]·dem[b].</p>
+<p>Mẫu có ba cặp (1,4), (2,2), (4,1), nên đáp án là 3. Cặp có thứ tự, không chia đôi.</p>
+<p><strong>Độ phức tạp</strong> O(1), bộ nhớ O(1). Dùng <code>long long</code> cho đáp án.</p>
+</div></details><details class="solution solution-code"><summary><strong>Code C++</strong></summary><div class="solution-body"><div class="code-block"><div class="code-toolbar"><span>C++17</span><div class="code-actions"><a download href="solutions/LUCKYNUM.cpp">Tải .cpp</a><button class="copy-code" aria-label="Sao chép code LUCKYNUM">Sao chép</button></div></div><div class="code-content"><div class="line-numbers" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span><span>28</span><span>29</span><span>30</span><span>31</span><span>32</span><span>33</span><span>34</span><span>35</span><span>36</span></div><pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+// Dem cac so duong tu 1 den T co chu so cuoi la d.
+long long demDen(long long T, int d) {
+    long long soLuong = T / 10;
+    int du = T % 10;
+    if (d &gt;= 1 &amp;&amp; d &lt;= du) ++soLuong;
+    return soLuong;
+}
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    long long L, R;
+    int P;
+    cin &gt;&gt; L &gt;&gt; R &gt;&gt; P;
+
+    long long dem[10];
+    for (int d = 0; d &lt;= 9; ++d) {
+        dem[d] = demDen(R, d) - demDen(L - 1, d);
+    }
+
+    long long dapAn = 0;
+    for (int a = 0; a &lt;= 9; ++a) {
+        for (int b = 0; b &lt;= 9; ++b) {
+            if ((a * b) % 10 == P) {
+                dapAn += dem[a] * dem[b];
+            }
+        }
+    }
+
+    cout &lt;&lt; dapAn &lt;&lt; &#x27;\n&#x27;;
+    return 0;
+}</code></pre></div></div></div></details></section><section class="problem" id="bai-3" aria-labelledby="tieu-de-3"><h2 id="tieu-de-3">Bài 3. HOSTING</h2><div class="problem-meta">Theo dõi biến động dung lượng · <a href="https://oj.clue.edu.vn/problem/hcm_ts10_25_c" target="_blank" rel="noopener noreferrer">Đề gốc trên ClueOJ</a></div><h4>Tóm tắt đề</h4><p>Có n khách hàng. Khách thứ i bắt đầu thuê từ ngày xᵢ, thuê dᵢ ngày và dùng dung lượng kᵢ. Từ ngày có khách đầu tiên đến ngày thuê cuối cùng, hãy in tổng dung lượng mỗi khi nó khác ngày trước đó.</p><ul><li>\(1\le n\le8\cdot10^5\), \(x_i+d_i\le10^5\), \(1\le k_i\le10^9\). Các giá trị xᵢ, dᵢ là số nguyên dương.</li><li>Khách dùng các ngày xᵢ,…,xᵢ+dᵢ−1, tổng cộng đúng dᵢ ngày.</li><li>Output chỉ gồm các mức dung lượng thay đổi, không in số ngày.</li></ul><h4>Input mẫu 1</h4><pre class="sample"><code>3
+6 2 15
+3 6 9
+4 5 7</code></pre><h4>Output mẫu 1 — đáp án</h4><pre class="sample"><code>9 16 31 16</code></pre><h4>Input mẫu 2</h4><pre class="sample"><code>3
+1 2 5
+5 3 7
+1 3 9</code></pre><h4>Output mẫu 2 — đáp án</h4><pre class="sample"><code>14 9 0 7</code></pre><h4>Hint</h4><p>Mỗi khách chỉ làm tổng thay đổi ở hai thời điểm: bắt đầu thuê và ngay sau ngày thuê cuối.</p><details class="solution solution-method"><summary><strong>Cách làm</strong></summary><div class="solution-body">
+<ol><li>Với khách (x,d,k), tăng thayDoi[x] thêm k và giảm thayDoi[x+d] đi k.</li>
+<li>Duyệt từ ngày bắt đầu nhỏ nhất tới ngày kết thúc lớn nhất x+d−1. Cộng dồn thayDoi để được tổng dung lượng từng ngày.</li>
+<li>Chỉ in tổng khi nó khác ngày trước. In cả mức 0 giữa các đợt thuê, nhưng không in thêm 0 sau ngày thuê cuối.</li></ol>
+<p>Ví dụ khách bắt đầu ngày 3, thuê 4 ngày, dùng 7 đơn vị: khách dùng từ ngày 3 đến hết ngày 6. Ta ghi +7 ở ngày 3 và −7 ở ngày 7. Khi cộng dồn, mức tăng được giữ trong đúng những ngày khách còn thuê. Nếu nhiều khách bắt đầu hoặc kết thúc cùng ngày, gộp hết thay đổi rồi mới xét in.</p>
+<p>Mẫu 1 in <code>9 16 31 16</code>. Mẫu 2 có một ngày trống ở giữa nên in <code>14 9 0 7</code>.</p>
+<p><strong>Độ phức tạp</strong> O(n+D), bộ nhớ O(D), với D≤10⁵. Tổng dung lượng dùng <code>long long</code>.</p>
+</div></details><details class="solution solution-code"><summary><strong>Code C++</strong></summary><div class="solution-body"><div class="code-block"><div class="code-toolbar"><span>C++17</span><div class="code-actions"><a download href="solutions/HOSTING.cpp">Tải .cpp</a><button class="copy-code" aria-label="Sao chép code HOSTING">Sao chép</button></div></div><div class="code-content"><div class="line-numbers" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span><span>28</span><span>29</span><span>30</span><span>31</span><span>32</span><span>33</span><span>34</span><span>35</span><span>36</span><span>37</span><span>38</span><span>39</span><span>40</span><span>41</span><span>42</span></div><pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+long long thayDoi[100005];
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int n;
+    cin &gt;&gt; n;
+    int ngayDau = 100005;
+    int ngayCuoi = 0;
+
+    for (int i = 0; i &lt; n; ++i) {
+        int x, d;
+        long long k;
+        cin &gt;&gt; x &gt;&gt; d &gt;&gt; k;
+
+        thayDoi[x] += k;
+        thayDoi[x + d] -= k;
+
+        if (x &lt; ngayDau) ngayDau = x;
+        if (x + d - 1 &gt; ngayCuoi) ngayCuoi = x + d - 1;
+    }
+
+    long long hienTai = 0;
+    long long homTruoc = 0;
+    bool daIn = false;
+    for (int ngay = ngayDau; ngay &lt;= ngayCuoi; ++ngay) {
+        hienTai += thayDoi[ngay];
+        if (hienTai != homTruoc) {
+            if (daIn) cout &lt;&lt; &#x27; &#x27;;
+            cout &lt;&lt; hienTai;
+            daIn = true;
+        }
+        homTruoc = hienTai;
+    }
+
+    cout &lt;&lt; &#x27;\n&#x27;;
+    return 0;
+}</code></pre></div></div></div></details></section></section>
+<section id="kiem-tra"><h2>Kiểm tra lời giải</h2><p>Cả ba file đã được biên dịch bằng C++17 với tối ưu O2 và cảnh báo trình biên dịch. Các chương trình đã chạy qua <strong>2432 bộ kiểm tra tự tạo</strong>, gồm toàn bộ ví dụ trên trang đề, trường hợp biên và dữ liệu đối chiếu độc lập.</p><div class="table-scroll"><table><thead><tr><th>Chương trình</th><th>Số bộ kiểm tra</th><th>Cách đối chiếu</th></tr></thead><tbody><tr><td>CASE</td><td>463</td><td>Tính độc lập bằng căn bậc hai nguyên trong chương trình kiểm tra, thử sát đầu/cuối hàng và tới 10¹⁸</td></tr><tr><td>LUCKYNUM</td><td>1661</td><td>Duyệt mọi cặp trên đoạn nhỏ, kiểm tra đủ P=0…9 và đoạn lớn</td></tr><tr><td>HOSTING</td><td>308</td><td>Cộng từng khách vào từng ngày trên dữ liệu nhỏ, kiểm tra khoảng trống và 800000 khách</td></tr></tbody></table></div><p>CASE được kiểm tra tới x=10¹⁸, LUCKYNUM có kiểm tra R=10⁹ và đủ 10 chữ số P, HOSTING có kiểm tra n=800000 và tổng dung lượng lớn. Đây là kiểm tra tại máy, chưa phải kết quả chấm trên bộ test chính thức của ClueOJ.</p></section>
+<footer><p>Bản xem thử để bạn duyệt nội dung trước bước đưa lên GitHub.</p><p>Đề và ví dụ tham khảo ClueOJ · Lời giải tham khảo biên soạn riêng · C++17</p><a href="#dau-trang">Về đầu trang</a></footer></main><div id="copy-status" class="sr-only" role="status" aria-live="polite"></div></body></html>
